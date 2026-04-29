@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Beli {{ product.name }} — RobuxStore{% endblock %}
+{% block extra_css %}
+<style>
+  .order-wrapper { max-width: 700px; margin: 0 auto; }
+  .order-header { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem; }
+  .order-icon { font-size: 4rem; background: var(--surface2); border-radius: 14px; padding: 1rem 1.5rem; border: 1px solid var(--border); }
+  .order-product-name { font-family: 'Orbitron', monospace; font-size: 1.6rem; font-weight: 700; }
+  .order-robux { color: var(--robux); font-size: 1.3rem; font-weight: 700; }
+  .order-price { color: var(--accent3); font-size: 1.1rem; }
+  .order-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+  .order-summary { background: var(--surface2); border-radius: 12px; padding: 1.2rem; margin-top: 1.5rem; border: 1px solid var(--border); }
+  .summary-row { display: flex; justify-content: space-between; padding: 0.4rem 0; color: var(--text-muted); }
+  .summary-total { border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.8rem; font-size: 1.2rem; font-weight: 700; color: var(--accent3); }
+  .qty-input { width: 80px !important; text-align: center; }
+  input[type=number]::-webkit-inner-spin-button { opacity: 1; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="order-wrapper">
+  <div class="order-header">
+    <div class="order-icon">🎮</div>
+    <div>
+      <div class="order-product-name">{{ product.name }}</div>
+      <div class="order-robux">{{ product.robux_amount | format_number }} Robux</div>
+      <div class="order-price">{{ product.price | rupiah }}</div>
+    </div>
+  </div>
+
+  <div class="order-card">
+    <h2 style="margin-bottom:1.5rem; font-family:'Orbitron',monospace; font-size:1.2rem;">📋 Detail Pembelian</h2>
+    <form method="POST" id="orderForm">
+      <div class="form-group">
+        <label>Username Roblox</label>
+        <input type="text" name="roblox_username" required placeholder="Masukkan username Roblox-mu" id="robloxUser">
+        <small style="color:var(--text-muted); font-size:0.82rem;">⚠️ Pastikan username benar, Robux akan dikirim ke akun ini</small>
+      </div>
+      <div class="form-group">
+        <label>Jumlah (1-10)</label>
+        <input type="number" name="quantity" class="qty-input" value="1" min="1" max="10" id="qtyInput">
+      </div>
+      <div class="form-group">
+        <label>Catatan (opsional)</label>
+        <textarea name="notes" placeholder="Tambahkan catatan jika ada..."></textarea>
+      </div>
+
+      <div class="order-summary">
+        <div class="summary-row"><span>Harga per paket</span><span>{{ product.price | rupiah }}</span></div>
+        <div class="summary-row"><span>Robux per paket</span><span>{{ product.robux_amount | format_number }}</span></div>
+        <div class="summary-row"><span>Jumlah</span><span id="qtyDisplay">1x</span></div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="totalPrice">{{ product.price | rupiah }}</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem; display:flex; gap:0.8rem;">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Kembali</a>
+        <button type="submit" class="btn btn-primary">🛒 Buat Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const basePrice = {{ product.price }};
+const baseRobux = {{ product.robux_amount }};
+const qty = document.getElementById('qtyInput');
+const qtyDisplay = document.getElementById('qtyDisplay');
+const totalEl = document.getElementById('totalPrice');
+
+function formatRupiah(n) {
+  return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+qty.addEventListener('input', () => {
+  const q = parseInt(qty.value) || 1;
+  qtyDisplay.textContent = q + 'x';
+  totalEl.textContent = formatRupiah(basePrice * q);
+});
+</script>
+{% endblock %}

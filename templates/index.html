@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}RobuxStore — Beli Robux Murah & Terpercaya{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    padding: 4px 16px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.2rem; color: var(--text-muted);
+    max-width: 600px; margin: 0 auto 2.5rem;
+    line-height: 1.6;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 3rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem; font-weight: 900; color: var(--accent);
+    display: block;
+  }
+  .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+
+  .products-section { margin-top: 1rem; }
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .section-subtitle { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.05rem; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px rgba(0,212,255,0.15);
+  }
+  .product-card.featured {
+    border-color: var(--robux);
+    box-shadow: 0 0 30px rgba(255,107,53,0.15);
+  }
+  .product-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--robux);
+    color: white; padding: 3px 10px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
+  }
+  .product-icon {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--surface2), var(--surface));
+    border-bottom: 1px solid var(--border);
+  }
+  .product-body { padding: 1.3rem; }
+  .product-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .product-robux {
+    color: var(--robux); font-size: 1.6rem; font-weight: 800;
+    margin-bottom: 0.2rem;
+  }
+  .product-robux small { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
+  .product-price { color: var(--accent3); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .product-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.2rem; line-height: 1.5; }
+  .product-actions { display: flex; gap: 0.5rem; }
+
+  .features {
+    margin-top: 5rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem; text-align: center;
+  }
+  .feature-icon { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .feature-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .feature-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 #1 TERPERCAYA DI INDONESIA</div>
+  <h1>Beli Robux<br>Cepat & Aman</h1>
+  <p>Top up Robux dengan harga terbaik, proses kilat, dan layanan 24 jam. Sudah dipercaya ribuan gamer!</p>
+  <a href="#products" class="btn btn-primary">🛒 Lihat Paket Robux</a>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Transaksi</span></div>
+    <div class="stat"><span class="stat-num">5K+</span><span class="stat-label">Pelanggan</span></div>
+    <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Support</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Aman</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-section" id="products">
+  <h2 class="section-title">⚡ Paket Robux</h2>
+  <p class="section-subtitle">Pilih paket yang sesuai kebutuhanmu</p>
+
+  <div class="products-grid">
+    {% for product in products %}
+    <div class="product-card {% if loop.index == 3 %}featured{% endif %}">
+      {% if loop.index == 3 %}<div class="product-badge">🔥 TERLARIS</div>{% endif %}
+      <div class="product-icon">
+        {% set icons = ['🎮','⚡','💎','👑','🚀'] %}
+        {{ icons[loop.index0 % 5] }}
+      </div>
+      <div class="product-body">
+        <div class="product-name">{{ product.name }}</div>
+        <div class="product-robux">
+          {{ product.robux_amount | format_number }}
+          <small>Robux</small>
+        </div>
+        <div class="product-price">{{ product.price | rupiah }}</div>
+        {% if product.description %}
+        <div class="product-desc">{{ product.description }}</div>
+        {% endif %}
+        <div class="product-actions">
+          <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-secondary btn-sm">Detail</a>
+          {% if session.user_id %}
+          <a href="{{ url_for('create_order', product_id=product.id) }}" class="btn btn-primary btn-sm">Beli</a>
+          {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Login & Beli</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 3rem;">
+      Belum ada produk tersedia. Cek kembali nanti! 😊
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feature-card">
+    <span class="feature-icon">⚡</span>
+    <h3>Proses Cepat</h3>
+    <p>Robux dikirim dalam hitungan menit setelah pembayaran dikonfirmasi</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🔒</span>
+    <h3>100% Aman</h3>
+    <p>Transaksi terenkripsi dan dilindungi. Akun Robloxmu aman bersama kami</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">💬</span>
+    <h3>Support 24/7</h3>
+    <p>Tim kami siap membantu kapan saja jika ada kendala dalam transaksi</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">💰</span>
+    <h3>Harga Terbaik</h3>
+    <p>Harga kompetitif dengan kualitas layanan premium yang tidak mengecewakan</p>
+  </div>
+</div>
+{% endblock %}

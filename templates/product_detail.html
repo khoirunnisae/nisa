@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — RobuxStore{% endblock %}
+{% block content %}
+<div style="max-width:700px; margin:0 auto;">
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden;">
+    <div style="height:200px; display:flex; align-items:center; justify-content:center; font-size:6rem; background:linear-gradient(135deg,var(--surface2),var(--surface)); border-bottom:1px solid var(--border);">
+      💎
+    </div>
+    <div style="padding:2rem;">
+      <h1 style="font-family:'Orbitron',monospace; font-size:2rem; margin-bottom:0.5rem;">{{ product.name }}</h1>
+      <div style="color:var(--robux); font-size:2.5rem; font-weight:800; margin-bottom:0.3rem;">
+        {{ product.robux_amount | format_number }} <span style="font-size:1rem; color:var(--text-muted); font-weight:400;">Robux</span>
+      </div>
+      <div style="color:var(--accent3); font-size:1.4rem; font-weight:700; margin-bottom:1.5rem;">{{ product.price | rupiah }}</div>
+
+      {% if product.description %}
+      <p style="color:var(--text-muted); line-height:1.7; margin-bottom:1.5rem;">{{ product.description }}</p>
+      {% endif %}
+
+      <div style="background:var(--surface2); border-radius:12px; padding:1rem; margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid var(--border);">
+          <span style="color:var(--text-muted);">Stok</span>
+          <span style="color:var(--accent3); font-weight:700;">{{ product.stock }} tersedia</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:0.4rem 0;">
+          <span style="color:var(--text-muted);">Status</span>
+          <span style="color:{% if product.is_available %}var(--accent3){% else %}var(--red){% endif %}; font-weight:700;">
+            {% if product.is_available %}✅ Tersedia{% else %}❌ Tidak Tersedia{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.8rem;">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Kembali</a>
+        {% if product.is_available and session.user_id %}
+        <a href="{{ url_for('create_order', product_id=product.id) }}" class="btn btn-primary">🛒 Beli Sekarang</a>
+        {% elif not session.user_id %}
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Login untuk Beli</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

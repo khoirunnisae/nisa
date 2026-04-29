@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Admin — {{ action }} Produk{% endblock %}
+{% block content %}
+<div style="max-width:600px; margin:0 auto;">
+  <h1 style="font-family:'Orbitron',monospace; margin-bottom:2rem;">
+    {% if action == 'Edit' %}✏️ Edit Produk{% else %}➕ Tambah Produk{% endif %}
+  </h1>
+
+  <div class="card" style="padding:2rem;">
+    <form method="POST">
+      <div class="form-group">
+        <label>Nama Produk</label>
+        <input type="text" name="name" required value="{{ product.name if product else '' }}" placeholder="Contoh: Starter Pack">
+      </div>
+      <div class="form-group">
+        <label>Jumlah Robux</label>
+        <input type="number" name="robux_amount" required value="{{ product.robux_amount if product else '' }}" min="1" placeholder="400">
+      </div>
+      <div class="form-group">
+        <label>Harga (Rupiah)</label>
+        <input type="number" name="price" required value="{{ product.price if product else '' }}" min="1" step="1000" placeholder="45000">
+      </div>
+      <div class="form-group">
+        <label>Deskripsi</label>
+        <textarea name="description" placeholder="Deskripsi produk...">{{ product.description if product else '' }}</textarea>
+      </div>
+      <div class="form-group">
+        <label>URL Gambar (opsional)</label>
+        <input type="text" name="image_url" value="{{ product.image_url if product and product.image_url else '' }}" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label>Stok</label>
+        <input type="number" name="stock" value="{{ product.stock if product else 999 }}" min="0">
+      </div>
+      <div class="form-group" style="display:flex; align-items:center; gap:0.8rem;">
+        <input type="checkbox" name="is_available" id="isAvail" style="width:auto;"
+          {% if not product or product.is_available %}checked{% endif %}>
+        <label for="isAvail" style="margin:0; cursor:pointer;">Produk Aktif (tersedia)</label>
+      </div>
+      <div style="display:flex; gap:0.8rem; margin-top:1rem;">
+        <a href="{{ url_for('admin_products') }}" class="btn btn-secondary">← Batal</a>
+        <button type="submit" class="btn btn-primary">
+          {% if action == 'Edit' %}💾 Simpan{% else %}➕ Tambah{% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
